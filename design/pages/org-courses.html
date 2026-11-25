@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>课程管理 · 跃芽体育</title>
+<link rel="icon" href="../icons.svg"><style>
+*{box-sizing:border-box}
+:root{
+  --primary:#15564a;--primary-dark:#0d3a32;--primary-soft:#e6f0ed;
+  --accent:#ef7c34;--accent-soft:#fdeee4;--gold:#c39434;
+  --success:#2f8f6b;--warn:#c08a1e;--danger:#b6452f;
+  --steel:#4d635c;--muted:#77857f;--bg:#f7f6f1;--surface:#fff;
+  --border:#e3e1d8;--text:#1b2a26;--radius:10px;
+  --shadow:0 6px 20px rgba(21,42,38,.07);
+  --side-org:#123f38;--side-org2:#0d3a32;--side-coach:#7a4a1e;--side-coach2:#5d3714;
+  --f:'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,Consolas,'Courier New',monospace;
+}
+html,body{margin:0;padding:0}
+body{font-family:var(--f);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h2{font-size:22px;font-weight:600;margin:0 0 4px}
+h3{font-size:17px;font-weight:600;margin:0}
+.sub{font-size:13px;color:var(--muted);margin:0}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.i{width:16px;height:16px;vertical-align:-3px}
+
+/* ---------- 后台骨架 ---------- */
+.layout{display:flex;min-height:100vh}
+.side{width:212px;flex:0 0 212px;background:linear-gradient(180deg,var(--side-org),var(--side-org2));color:#fff;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.side.coach{background:linear-gradient(180deg,var(--side-coach),var(--side-coach2))}
+.logo{display:flex;align-items:center;gap:10px;height:58px;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.logo i{width:36px;height:36px;border-radius:9px;background:var(--accent);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:17px}
+.logo b{font-size:13px;font-weight:600;display:block;line-height:1.25}
+.logo span{font-size:9px;letter-spacing:1.1px;color:rgba(255,255,255,.5);display:block}
+.menu{flex:1;overflow:auto;padding:6px 0 14px}
+.menu .grp{font-size:11px;color:rgba(255,255,255,.42);padding:11px 16px 5px}
+.menu a{display:flex;align-items:center;gap:10px;height:37px;padding:0 16px;font-size:13px;color:rgba(255,255,255,.78);border-left:3px solid transparent}
+.menu a:hover{background:rgba(255,255,255,.07)}
+.menu a.on{background:rgba(255,255,255,.14);color:#fff;border-left-color:var(--accent)}
+.side-foot{padding:12px 16px;font-size:11px;color:rgba(255,255,255,.55);border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:6px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{height:58px;flex:0 0 58px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.top .t{font-size:15px;font-weight:600}
+.top .t small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.top .r{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--steel)}
+.pill{border:1px solid var(--border);border-radius:999px;padding:3px 11px;background:#fbfaf6}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--primary-soft);display:grid;place-items:center;color:var(--primary);font-size:12px;font-weight:600}
+.who b{display:block;font-size:13px;color:var(--text);line-height:1.2}
+.who span{font-size:11px;color:var(--muted)}
+.content{padding:18px 22px 22px;flex:1}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:12px}
+.acts{display:flex;gap:8px;flex-shrink:0}
+
+/* ---------- 按钮 ---------- */
+.btn{height:34px;padding:0 16px;border-radius:8px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:13px;font-family:var(--f);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn.sm{height:26px;padding:0 10px;font-size:12px;border-radius:6px}
+.link{color:var(--accent);font-size:12px}
+
+/* ---------- 卡片 ---------- */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
+.card+.card{margin-top:14px}
+.card-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.card-h b{font-size:14px;font-weight:600}
+.card-h span{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.inp{height:34px;border:1px solid var(--border);border-radius:8px;padding:0 12px;font-size:13px;font-family:var(--f);color:var(--text);background:#fff;min-width:200px}
+.inp.w240{width:240px}.inp.w200{width:200px}.inp.w168{width:168px}
+.stat-row{display:grid;gap:14px}
+.stat{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px;overflow:hidden}
+.stat::after{content:'';position:absolute;right:-14px;top:-14px;width:54px;height:54px;border-radius:50%;background:var(--primary-soft)}
+.stat.acc::after{background:var(--accent-soft)}
+.stat.gold::after{background:#f8efdb}
+.stat.green::after{background:#e7f3ec}
+.stat .lb{font-size:12px;color:var(--muted);position:relative}
+.stat .vl{font-size:25px;font-weight:700;line-height:1.25;margin-top:2px;position:relative;font-variant-numeric:tabular-nums}
+.stat .vl i{font-size:12px;font-weight:500;color:var(--muted);font-style:normal;margin-left:3px}
+.stat .ht{font-size:12px;color:var(--muted);position:relative}
+.chart-row{display:grid;gap:14px;margin-top:14px}
+
+/* ---------- 表格 ---------- */
+.tbl-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{background:#fafaf8;height:40px;text-align:left;font-size:12px;font-weight:500;color:var(--muted);padding:0 14px;white-space:nowrap}
+tbody td{height:46px;padding:0 14px;border-top:1px solid var(--border);vertical-align:middle}
+tbody tr:hover{background:rgba(21,86,74,.04)}
+td .b{font-size:13px}
+td .s{font-size:12px;color:var(--muted)}
+.empty{height:120px;text-align:center;color:var(--muted);font-size:13px}
+.pager{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);background:var(--surface)}
+.pager .pgs{display:flex;gap:6px;align-items:center}
+.pg{min-width:26px;height:26px;border:1px solid var(--border);border-radius:6px;display:grid;place-items:center;background:#fff;font-size:12px;color:var(--steel)}
+.pg.on{background:var(--primary);border-color:var(--primary);color:#fff}
+
+/* ---------- 标签 ---------- */
+.tag{display:inline-block;height:22px;line-height:22px;padding:0 9px;border-radius:999px;font-size:12px}
+.tag.ok{background:#e8f3ee;color:var(--success)}
+.tag.warn{background:#fbf1de;color:var(--warn)}
+.tag.bad{background:#f8eae7;color:var(--danger)}
+.tag.info{background:#eef0f2;color:var(--steel)}
+.tag.brand{background:var(--accent-soft);color:var(--accent)}
+.tag.level{background:var(--primary-soft);color:var(--primary)}
+
+/* ---------- 其它 ---------- */
+.hint{display:flex;gap:8px;align-items:flex-start;background:var(--primary-soft);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--steel);margin-top:12px}
+.hint b{color:var(--primary)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.steps div{height:36px;border-radius:8px;background:#f2f1ec;color:var(--muted);display:grid;place-items:center;font-size:13px}
+.steps div.on{background:var(--primary);color:#fff}
+.split{display:grid;grid-template-columns:1.05fr 1.95fr;gap:14px}
+.kv{display:grid;grid-template-columns:86px 1fr;gap:8px 12px;font-size:13px}
+.kv .k{color:var(--muted)}
+.level-bar{display:flex;gap:6px;align-items:center}
+.level-bar b{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:11px;background:#f1f0ea;color:var(--muted);font-weight:600}
+.level-bar b.on{background:var(--primary);color:#fff}
+.level-bar b.pass{background:var(--gold);color:#fff}
+
+/* ---------- 门户 ---------- */
+.portal{background:var(--bg);min-height:100vh}
+.pnav{height:60px;background:var(--primary);color:#fff;display:flex;align-items:center;padding:0 24px;gap:26px;position:sticky;top:0;z-index:9}
+.pnav .brand{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.pnav .brand i{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center;font-style:normal;font-weight:700}
+.pnav .lnk{font-size:13px;color:rgba(255,255,255,.75);padding-bottom:2px;border-bottom:2px solid transparent}
+.pnav .lnk.on{color:#fff;border-bottom-color:var(--accent)}
+.pnav .right{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px}
+.pwrap{max-width:1120px;margin:0 auto;padding:20px 24px 40px}
+.hero{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(120deg,#15564a 15%,#0d3a32 75%);color:#fff;padding:24px 28px;min-height:196px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero::before{content:'';position:absolute;inset:0;background:
+  radial-gradient(560px 210px at 80% 26%,rgba(239,124,52,.38),transparent 70%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 46px)}
+.hero .badge{position:relative;display:inline-block;background:var(--accent);border-radius:999px;padding:3px 12px;font-size:12px;width:max-content}
+.hero h1{position:relative;font-size:31px;line-height:1.3;margin:12px 0 6px;font-weight:700}
+.hero p{position:relative;font-size:13px;color:rgba(255,255,255,.82);margin:0;max-width:560px}
+.hero .nums{position:relative;display:flex;gap:34px;margin-top:16px}
+.hero .nums b{font-size:23px;font-weight:700;display:block;line-height:1.2;font-variant-numeric:tabular-nums}
+.hero .nums span{font-size:12px;color:rgba(255,255,255,.7)}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.course-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.course-cover{height:124px;position:relative;background:linear-gradient(135deg,#2b6a5c,#15564a);display:grid;place-items:center;color:rgba(255,255,255,.55);font-size:12px}
+.course-cover .tagline{position:absolute;left:10px;top:10px}
+.course-card .bd{padding:12px 14px 0}
+.course-card h4{margin:0 0 4px;font-size:16px;font-weight:600}
+.course-card .meta{font-size:12px;color:var(--muted)}
+.course-card .ft{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;margin-top:auto;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+.price{font-family:var(--mono);font-size:16px;font-weight:700;color:var(--accent)}
+.sec-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0 12px}
+.notice-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);font-size:13px}
+.notice-item:last-child{border-bottom:none}
+.notice-item .d{width:52px;flex:0 0 52px;text-align:center;color:var(--muted);font-size:12px}
+.notice-item .d b{display:block;font-size:16px;color:var(--text);font-weight:600}
+.pfoot{text-align:center;font-size:12px;color:var(--muted);padding:22px 0 6px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+
+/* ---------- 登录 ---------- */
+.login{display:grid;grid-template-columns:55% 45%;min-height:100vh}
+.login .left{position:relative;background:linear-gradient(140deg,#15564a,#08251f 65%);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:44px 46px;overflow:hidden}
+.login .left::before{content:'';position:absolute;inset:0;background:
+  radial-gradient(680px 300px at 32% 18%,rgba(239,124,52,.34),transparent 66%),
+  repeating-linear-gradient(118deg,rgba(255,255,255,.04) 0 2px,transparent 2px 62px)}
+.login .left .q{position:relative}
+.login .left .badge{display:inline-block;background:var(--accent);border-radius:999px;padding:3px 12px;font-size:12px}
+.login .left h1{position:relative;font-size:37px;line-height:1.32;margin:14px 0 10px;font-weight:700}
+.login .left p{position:relative;font-size:13px;color:rgba(255,255,255,.8);max-width:440px;margin:0}
+.login .left .nums{position:relative;display:flex;gap:38px;margin-top:22px}
+.login .left .nums b{font-size:22px;display:block;line-height:1.2}
+.login .left .nums span{font-size:12px;color:rgba(255,255,255,.68)}
+.login .right{display:flex;align-items:center;justify-content:center;background:#fff;padding:40px}
+.login .box{width:100%;max-width:382px}
+.login .box h2{font-size:24px;margin-bottom:6px}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--border);margin:18px 0 20px}
+.tabs a{font-size:14px;color:var(--muted);padding-bottom:10px;border-bottom:2px solid transparent}
+.tabs a.on{color:var(--primary);border-bottom-color:var(--accent);font-weight:600}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;color:var(--steel);margin-bottom:6px}
+.field .inp{width:100%;min-width:0;height:40px}
+.demos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.demos a{border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:11px;color:var(--muted);line-height:1.5}
+.demos a b{display:block;font-size:12px;color:var(--text)}
+.lede{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
+</style></head>
+<body><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <!-- 跃芽体育 · 图标集：24x24 线性，stroke=currentColor，stroke-width 1.6
+       用法：<svg class="i"><use href="icons.svg#i-book"/></svg> -->
+  <symbol id="i-odometer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 17.4a9 9 0 1 1 16.8 0"/><path d="m12 13.6 4-4"/><circle cx="12" cy="14.6" r="1.4"/></g></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 5.4A2 2 0 0 1 6.2 3.4H19v17.2H6.4a2.2 2.2 0 0 1-2.2-2.2Z"/><path d="M4.2 5.4v13"/><path d="M8.6 7.8h6.6M8.6 11.4h5"/></g></symbol>
+  <symbol id="i-medal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14.8" r="5"/><path d="M8.4 10.6 6.2 3.6h11.6l-2.2 7"/><path d="M12 12.6v4.4M10.4 14.8h3.2"/></g></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.4" r="3.6"/><path d="M5.4 20.2a6.6 6.6 0 0 1 13.2 0"/></g></symbol>
+  <symbol id="i-user-filled" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="8.4" r="3.8"/><path d="M12 13.4c-3.9 0-6.8 2.9-6.8 6.8h13.6c0-3.9-2.9-6.8-6.8-6.8Z"/></g></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5.4" width="16.8" height="15" rx="2.2"/><path d="M3.6 10.2h16.8M8.4 3.4v3.4M15.6 3.4v3.4"/></g></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="m8.2 12.2 2.6 2.6 5-5.4"/></g></symbol>
+  <symbol id="i-close-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="m9.2 9.2 5.6 5.6M14.8 9.2l-5.6 5.6"/></g></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="m7.4 15.6 4-4.6 3.2 2.8 4.4-6"/></g></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="6.2" width="16.8" height="13" rx="2.4"/><path d="M3.6 10h16.8"/><path d="M16 14.6h1.6"/></g></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a5.2 5.2 0 0 0-5.2 5.2v3.1L5 15.5h14l-1.8-3.7V8.7A5.2 5.2 0 0 0 12 3.5Z"/><path d="M9.8 15.5a2.2 2.2 0 0 0 4.4 0"/></g></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.8" y="10.6" width="14.4" height="9.4" rx="2"/><path d="M8.2 10.6V8a3.8 3.8 0 0 1 7.6 0v2.6"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></g></symbol>
+  <symbol id="i-document" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.4h7.4L18 8v12.6H6Z"/><path d="M13.4 3.4V8H18"/><path d="M8.8 12.4h6.4M8.8 15.6h4.6"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2 20 20"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 4.6v14.8M4.6 12h14.8"/></g></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.4 12a7.4 7.4 0 1 1-2.6-5.6"/><path d="M19.6 4.6v4.2h-4.2"/></g></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9.4"/><path d="m8.2 13.2 3.8-3.8 3.8 3.8"/><path d="M4.6 6.6V4.2h14.8v2.4"/></g></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></g></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2 21 19.8H3Z"/><path d="M12 10.2v4M12 17.1v.1"/></g></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2.4v3M12 18.6v3M2.4 12h3M18.6 12h3"/></g></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 19.4h3.6L19 8.6a2.2 2.2 0 0 0-3.2-3.2L4.6 16.6Z"/><path d="M14.6 6.6 17.8 9.8"/></g></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 7.4h14.4"/><path d="M7 7.4 8 20h8l1-12.6"/><path d="M9.4 7.4V4.6h5.2v2.8"/></g></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 5H6v14h8.4"/><path d="M17.6 12H10"/><path d="m14.8 9.2 2.8 2.8-2.8 2.8"/></g></symbol>
+
+  <symbol id="i-filter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 5.6h16.8l-6.4 7.4v6.2l-4-2v-4.2Z"/></g></symbol>
+</svg>
+<div class="layout"><aside class="side"><div class="logo"><i>跃</i><div><b>跃芽体育</b><span>YUEYA SPORTS</span></div></div>
+<nav class="menu"><div class="grp">教学运营</div><a href="org-dashboard.html"><svg class="i" aria-hidden="true"><use href="#i-odometer"/></svg>运营总览</a><a href="org-courses.html" class="on"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>课程管理</a><a href="org-levels.html"><svg class="i" aria-hidden="true"><use href="#i-medal"/></svg>级别标准</a><div class="grp">学员与课时</div><a href="org-students.html"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>学员档案</a><a href="org-enrolls.html"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>课程报名</a><a href="org-logs-course.html"><svg class="i" aria-hidden="true"><use href="#i-check-circle"/></svg>上课记录</a><div class="grp">考级与证书</div><a href="org-exams.html"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>考级安排</a><a href="org-applies.html"><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg>考级报名</a><a href="org-results.html"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>成绩录入</a><a href="org-certs.html"><svg class="i" aria-hidden="true"><use href="#i-medal"/></svg>证书管理</a><div class="grp">机构设置</div><a href="org-coaches.html"><svg class="i" aria-hidden="true"><use href="#i-user-filled"/></svg>教练管理</a><a href="org-notices.html"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>公告管理</a><a href="org-users.html"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>用户管理</a><a href="org-roles.html"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>角色权限</a><a href="org-menus.html"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>菜单管理</a><a href="org-logs.html"><svg class="i" aria-hidden="true"><use href="#i-document"/></svg>操作日志</a></nav><div class="side-foot"><span class="dot"></span>2026 秋季学期 · 城东馆</div></aside><div class="main">
+<div class="top"><div class="t">课程管理<small>机构 / 课程管理</small></div>
+<div class="r"><span class="pill">2026-11-02</span>
+<div class="avatar">周</div><div class="who"><b>周芸</b><span>机构</span></div>
+<svg class="i" aria-hidden="true"><use href="#i-arrow-down"/></svg></div></div>
+<div class="content"><div class="page-head"><div><h2>课程管理</h2><p class="sub">机构 / 课程管理 · 课程与级别标准绑定，报名后不可更改级别</p></div><div class="acts"><button class="btn">导出</button><button class="btn primary">新增课程</button></div></div><div class="toolbar"><select class="inp w200"><option>全部项目</option><option>篮球</option><option>游泳</option><option>跆拳道</option></select><select class="inp w200"><option>全部级别</option><option>一级</option><option>二级</option><option>三级</option></select><input class="inp w240" placeholder="课程名称 / 课程编号" /><button class="btn primary">查询</button><button class="btn">重置</button></div><div class="tbl-wrap"><table><thead><tr><th>课程</th><th>项目</th><th>级别</th><th>主教</th><th>周期</th><th>学费</th><th>报名 / 容量</th><th>状态</th><th>操作</th></tr></thead><tbody><tr><td><div class="b">篮球启蒙周末班</div><div class="s">KC2026030101</div></td><td>篮球</td><td><span class="tag level">一级</span></td><td>李振宇</td><td>12 周 / 24 课时</td><td><span class="mono">¥1,680</span></td><td>21 / 24</td><td><span class="tag ok">招生中</span></td><td><a class="link" href="#">编辑</a></td></tr><tr><td><div class="b">篮球基础提高班</div><div class="s">KC2026030102</div></td><td>篮球</td><td><span class="tag level">二级</span></td><td>王浩然</td><td>16 周 / 32 课时</td><td><span class="mono">¥2,160</span></td><td>18 / 20</td><td><span class="tag ok">招生中</span></td><td><a class="link" href="#">编辑</a></td></tr><tr><td><div class="b">篮球精英特训班</div><div class="s">KC2026030103</div></td><td>篮球</td><td><span class="tag level">四级</span></td><td>李振宇</td><td>20 周 / 40 课时</td><td><span class="mono">¥3,200</span></td><td>12 / 16</td><td><span class="tag ok">招生中</span></td><td><a class="link" href="#">编辑</a></td></tr><tr><td><div class="b">游泳初级蛙泳班</div><div class="s">KC2026030201</div></td><td>游泳</td><td><span class="tag level">二级</span></td><td>陈思远</td><td>12 周 / 24 课时</td><td><span class="mono">¥1,440</span></td><td>18 / 18</td><td><span class="tag info">已满班</span></td><td><a class="link" href="#">编辑</a></td></tr><tr><td><div class="b">游泳自由泳进阶</div><div class="s">KC2026030202</div></td><td>游泳</td><td><span class="tag level">三级</span></td><td>陈思远</td><td>14 周 / 28 课时</td><td><span class="mono">¥1,680</span></td><td>13 / 16</td><td><span class="tag ok">招生中</span></td><td><a class="link" href="#">编辑</a></td></tr><tr><td><div class="b">跆拳道白带入门</div><div class="s">KC2026030301</div></td><td>跆拳道</td><td><span class="tag level">一级</span></td><td>赵鹏</td><td>12 周 / 24 课时</td><td><span class="mono">¥1,320</span></td><td>19 / 20</td><td><span class="tag ok">招生中</span></td><td><a class="link" href="#">编辑</a></td></tr><tr><td><div class="b">跆拳道黄带晋级</div><div class="s">KC2026030302</div></td><td>跆拳道</td><td><span class="tag level">二级</span></td><td>赵鹏</td><td>14 周 / 28 课时</td><td><span class="mono">¥1,560</span></td><td>15 / 18</td><td><span class="tag ok">招生中</span></td><td><a class="link" href="#">编辑</a></td></tr><tr><td><div class="b">篮球体能专项班</div><div class="s">KC2026030104</div></td><td>篮球</td><td><span class="tag level">三级</span></td><td>王浩然</td><td>10 周 / 20 课时</td><td><span class="mono">¥1,200</span></td><td>8 / 22</td><td><span class="tag warn">即将开班</span></td><td><a class="link" href="#">编辑</a></td></tr></tbody></table>
+<div class="pager"><span>共 10 条 · 每页 10 条</span><div class="pgs"><span class="pg">‹</span><span class="pg on">1</span><span class="pg">2</span><span class="pg">3</span><span class="pg">›</span></div></div></div></div></div></div></body></html>
